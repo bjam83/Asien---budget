@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fbf6ef;
+  --background-elevated: #ffffff;
+  --foreground: #221a14;
+  --foreground-muted: #7a6c5d;
+  --border-soft: #ece0d1;
+
+  --sunset-50: #fff4ee;
+  --sunset-200: #ffd0b8;
+  --sunset-400: #ff8a5c;
+  --sunset-500: #f4623a;
+  --sunset-600: #e14e2a;
+  --sunset-700: #b93b1f;
+
+  --lagoon-50: #eafbf8;
+  --lagoon-200: #a8e6dc;
+  --lagoon-400: #2bb3a3;
+  --lagoon-500: #0f8c82;
+  --lagoon-600: #0b6f68;
+  --lagoon-700: #0a5852;
+
+  --gold-400: #f2b441;
+  --gold-500: #e09a1f;
+
+  --danger-500: #dc4747;
+
+  --shadow-soft: 0 1px 2px rgba(60, 40, 20, 0.04), 0 8px 24px -8px rgba(60, 40, 20, 0.12);
+  --shadow-lift: 0 4px 10px rgba(60, 40, 20, 0.06), 0 20px 40px -12px rgba(60, 40, 20, 0.18);
+
+  /* Dataviz tokens (validated palette, see dataviz skill) */
+  --viz-text-secondary: #52514e;
+  --viz-text-muted: #898781;
+  --viz-gridline: #e1e0d9;
+  --viz-baseline: #c3c2b7;
+  --viz-cat-1: #2a78d6;
+  --viz-cat-2: #eb6834;
+  --viz-cat-3: #1baf7a;
+  --viz-cat-4: #eda100;
+  --viz-cat-5: #e87ba4;
+  --viz-cat-6: #008300;
+  --viz-cat-7: #4a3aa7;
+  --viz-cat-8: #e34948;
+  --viz-good: #0ca30c;
+  --viz-warning: #fab219;
+  --viz-serious: #ec835a;
+  --viz-critical: #d03b3b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #14100d;
+    --background-elevated: #1e1712;
+    --foreground: #f5ede3;
+    --foreground-muted: #b3a08a;
+    --border-soft: #322a21;
+
+    --sunset-50: #2a1c14;
+    --sunset-200: #6b3822;
+    --sunset-400: #ff8a5c;
+    --sunset-500: #ff7a4d;
+    --sunset-600: #ff8f66;
+    --sunset-700: #ffb190;
+
+    --lagoon-50: #12211f;
+    --lagoon-200: #1f3c38;
+    --lagoon-400: #3fc9b8;
+    --lagoon-500: #3fc9b8;
+    --lagoon-600: #63d5c7;
+    --lagoon-700: #8fe2d8;
+
+    --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -8px rgba(0, 0, 0, 0.5);
+    --shadow-lift: 0 4px 10px rgba(0, 0, 0, 0.3), 0 20px 40px -12px rgba(0, 0, 0, 0.6);
+
+    --viz-text-secondary: #c3c2b7;
+    --viz-text-muted: #898781;
+    --viz-gridline: #2c2c2a;
+    --viz-baseline: #383835;
+    --viz-cat-1: #3987e5;
+    --viz-cat-2: #d95926;
+    --viz-cat-3: #199e70;
+    --viz-cat-4: #c98500;
+    --viz-cat-5: #d55181;
+    --viz-cat-6: #008300;
+    --viz-cat-7: #9085e9;
+    --viz-cat-8: #e66767;
+    --viz-good: #0ca30c;
+    --viz-warning: #fab219;
+    --viz-serious: #ec835a;
+    --viz-critical: #e66767;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-elevated: var(--background-elevated);
+  --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-border-soft: var(--border-soft);
+
+  --color-sunset-50: var(--sunset-50);
+  --color-sunset-200: var(--sunset-200);
+  --color-sunset-400: var(--sunset-400);
+  --color-sunset-500: var(--sunset-500);
+  --color-sunset-600: var(--sunset-600);
+  --color-sunset-700: var(--sunset-700);
+
+  --color-lagoon-50: var(--lagoon-50);
+  --color-lagoon-200: var(--lagoon-200);
+  --color-lagoon-400: var(--lagoon-400);
+  --color-lagoon-500: var(--lagoon-500);
+  --color-lagoon-600: var(--lagoon-600);
+  --color-lagoon-700: var(--lagoon-700);
+
+  --color-gold-400: var(--gold-400);
+  --color-gold-500: var(--gold-500);
+  --color-danger-500: var(--danger-500);
+
+  --color-viz-text-secondary: var(--viz-text-secondary);
+  --color-viz-text-muted: var(--viz-text-muted);
+  --color-viz-gridline: var(--viz-gridline);
+  --color-viz-baseline: var(--viz-baseline);
+  --color-viz-cat-1: var(--viz-cat-1);
+  --color-viz-cat-2: var(--viz-cat-2);
+  --color-viz-cat-3: var(--viz-cat-3);
+  --color-viz-cat-4: var(--viz-cat-4);
+  --color-viz-cat-5: var(--viz-cat-5);
+  --color-viz-cat-6: var(--viz-cat-6);
+  --color-viz-cat-7: var(--viz-cat-7);
+  --color-viz-cat-8: var(--viz-cat-8);
+  --color-viz-good: var(--viz-good);
+  --color-viz-warning: var(--viz-warning);
+  --color-viz-serious: var(--viz-serious);
+  --color-viz-critical: var(--viz-critical);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-fraunces);
+}
+
+* {
+  border-color: var(--border-soft);
+}
+
+html {
+  color-scheme: light dark;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  background-image:
+    radial-gradient(circle at 8% 0%, color-mix(in oklab, var(--sunset-400) 10%, transparent), transparent 45%),
+    radial-gradient(circle at 100% 15%, color-mix(in oklab, var(--lagoon-400) 12%, transparent), transparent 40%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: var(--sunset-200);
+  color: var(--sunset-700);
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-soft);
+  background: var(--background);
+  padding: 0.65rem 1rem;
+  font-size: 0.9375rem;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.input:focus {
+  border-color: var(--sunset-400);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--sunset-400) 25%, transparent);
+}

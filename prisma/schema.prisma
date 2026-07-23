@@ -1,0 +1,81 @@
+// Prisma schema for the Asien rejsebudget webapp
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum ExpenseKind {
+  PLANNED
+  ACTUAL
+}
+
+model Region {
+  id           String   @id @default(cuid())
+  name         String
+  emoji        String   @default("🌏")
+  currencyCode String
+  startDate    DateTime
+  endDate      DateTime
+  order        Int      @default(0)
+
+  expenses Expense[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Category {
+  id       String @id @default(cuid())
+  name     String
+  icon     String @default("Wallet")
+  colorHex String @default("#0ea5a3")
+  order    Int    @default(0)
+
+  expenses Expense[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Expense {
+  id String @id @default(cuid())
+
+  kind        ExpenseKind
+  description String
+  date        DateTime
+
+  amountLocal       Float
+  currencyCode      String
+  exchangeRateToDkk Float
+  amountDkk         Float
+
+  paidBy String
+  notes  String?
+
+  regionId   String
+  region     Region   @relation(fields: [regionId], references: [id], onDelete: Cascade)
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([regionId])
+  @@index([categoryId])
+  @@index([kind])
+}
+
+model ExchangeRateCache {
+  id        String   @id @default(cuid())
+  base      String
+  target    String
+  rate      Float
+  fetchedAt DateTime @default(now())
+
+  @@unique([base, target])
+}
