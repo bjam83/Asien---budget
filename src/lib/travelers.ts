@@ -1,4 +1,4 @@
-export const TRAVELERS = ["Simon", "Ida"] as const;
+export const TRAVELERS = ["Bjarke", "Ida"] as const;
 export type Traveler = (typeof TRAVELERS)[number];
 
 export const AUTH_COOKIE = "asien_auth";

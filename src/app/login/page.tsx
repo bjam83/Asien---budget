@@ -19,7 +19,7 @@ export default async function LoginPage({
             Asien 2026
           </h1>
           <p className="mt-1 text-sm text-foreground-muted">
-            Simon &amp; Idas rejsebudget
+            Bjarke &amp; Idas rejsebudget
           </p>
         </div>
 

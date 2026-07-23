@@ -13,7 +13,7 @@ og Tailwind CSS.
   **DKK** — appen omregner automatisk til DKK og gemmer kursen, der blev brugt.
 - Overblik pr. destination, pr. kategori og over tid (planlagt tempo vs.
   faktisk forbrug).
-- Delt adgang: Simon og Ida kan begge logge ind og lægge udgifter ind — der er
+- Delt adgang: Bjarke og Ida kan begge logge ind og lægge udgifter ind — der er
   en simpel "hvem er du"-vælger, så udgifter kan tilskrives den rigtige.
 - Simpelt kodeord-login (ingen brugerkonti nødvendige, kun jer to).
 

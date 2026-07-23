@@ -20,7 +20,7 @@ const fraunces = Fraunces({
 
 export const metadata: Metadata = {
   title: "Asien 2026 — Rejsebudget",
-  description: "Simon & Idas rejsebudget til Australien, Thailand og Malaysia/Borneo",
+  description: "Bjarke & Idas rejsebudget til Australien, Thailand og Malaysia/Borneo",
 };
 
 export const viewport: Viewport = {
