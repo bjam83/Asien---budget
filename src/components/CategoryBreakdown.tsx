@@ -1,5 +1,5 @@
 import { CategoryIcon } from "@/components/CategoryIcon";
-import { categoryColorVar } from "@/lib/palette";
+import { budgetStatus, statusColorVar } from "@/lib/palette";
 import { formatDkk } from "@/lib/format";
 
 type Row = {
@@ -12,7 +12,6 @@ export function CategoryBreakdown({ rows }: { rows: Row[] }) {
   const sorted = [...rows].sort(
     (a, b) => b.actualDkk + b.plannedDkk - (a.actualDkk + a.plannedDkk)
   );
-  const max = Math.max(1, ...sorted.map((r) => Math.max(r.plannedDkk, r.actualDkk)));
 
   if (sorted.every((r) => r.plannedDkk === 0 && r.actualDkk === 0)) {
     return (
@@ -25,9 +24,10 @@ export function CategoryBreakdown({ rows }: { rows: Row[] }) {
   return (
     <div className="space-y-4">
       {sorted.map(({ category, plannedDkk, actualDkk }) => {
-        const color = categoryColorVar(category.order);
-        const actualPct = Math.min(100, (actualDkk / max) * 100);
-        const plannedPct = Math.min(100, (plannedDkk / max) * 100);
+        const status = budgetStatus(actualDkk, plannedDkk);
+        const color = statusColorVar(status);
+        const ratio = plannedDkk > 0 ? actualDkk / plannedDkk : actualDkk > 0 ? 1 : 0;
+        const widthPct = Math.min(100, Math.max(0, ratio * 100));
 
         return (
           <div key={category.id}>
@@ -46,18 +46,14 @@ export function CategoryBreakdown({ rows }: { rows: Row[] }) {
                 )}
               </span>
             </div>
-            <div className="relative h-2 w-full rounded-full bg-black/5 dark:bg-white/10">
+            <div
+              className="h-2 w-full overflow-hidden rounded-full"
+              style={{ backgroundColor: `color-mix(in oklab, ${color} 16%, transparent)` }}
+            >
               <div
-                className="h-full rounded-full"
-                style={{ width: `${actualPct}%`, backgroundColor: color }}
+                className="h-full rounded-full transition-[width] duration-500"
+                style={{ width: `${widthPct}%`, backgroundColor: color }}
               />
-              {plannedDkk > 0 && (
-                <div
-                  className="absolute top-1/2 h-3.5 w-0.5 -translate-y-1/2 rounded-full bg-foreground/60"
-                  style={{ left: `${plannedPct}%` }}
-                  title={`Budget: ${formatDkk(plannedDkk)} kr`}
-                />
-              )}
             </div>
           </div>
         );
