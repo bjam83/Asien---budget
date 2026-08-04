@@ -1,4 +1,4 @@
-# Asien 2026 — Rejsebudget
+# Asien 2027 — Rejsebudget
 
 En webapp til at planlægge og følge rejsebudgettet for turen til Australien,
 Thailand og Malaysia/Borneo. Bygget med Next.js (App Router), Prisma/Postgres
@@ -39,7 +39,7 @@ npm run dev
 Appen kører herefter på http://localhost:3000. Standardkodeordet er
 `asien2026` (sæt `APP_PASSWORD` i `.env` for at ændre det).
 
-Destinationernes datoer er sat til placeholder-datoer (sep–nov 2026) — gå ind
+Destinationernes datoer er sat til placeholder-datoer (sep–nov 2027) — gå ind
 under **Indstillinger** og ret dem til jeres faktiske rejseplan.
 
 ## Teknisk stack

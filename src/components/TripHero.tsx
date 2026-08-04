@@ -33,7 +33,7 @@ export function TripHero({
         {formatDate(tripStart)} – {formatDate(tripEnd)}
       </p>
       <h1 className="mt-1 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-        Asien 2026 🌏
+        Asien 2027 🌏
       </h1>
       <p className="mt-2 text-white/90">{statusText}</p>
 

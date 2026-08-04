@@ -4,28 +4,36 @@ import { db } from "../src/lib/db";
 async function main() {
   const regions = [
     {
+      name: "Hele turen",
+      emoji: "🧳",
+      currencyCode: "DKK",
+      startDate: new Date("2027-09-01"),
+      endDate: new Date("2027-11-30"),
+      order: 0,
+    },
+    {
       name: "Australien",
       emoji: "🦘",
       currencyCode: "AUD",
-      startDate: new Date("2026-09-01"),
-      endDate: new Date("2026-09-30"),
-      order: 0,
+      startDate: new Date("2027-09-01"),
+      endDate: new Date("2027-09-30"),
+      order: 1,
     },
     {
       name: "Thailand",
       emoji: "🛕",
       currencyCode: "THB",
-      startDate: new Date("2026-10-01"),
-      endDate: new Date("2026-10-31"),
-      order: 1,
+      startDate: new Date("2027-10-01"),
+      endDate: new Date("2027-10-31"),
+      order: 2,
     },
     {
       name: "Malaysia/Borneo",
       emoji: "🌴",
       currencyCode: "MYR",
-      startDate: new Date("2026-11-01"),
-      endDate: new Date("2026-11-30"),
-      order: 2,
+      startDate: new Date("2027-11-01"),
+      endDate: new Date("2027-11-30"),
+      order: 3,
     },
   ];
 

@@ -16,7 +16,7 @@ export default async function LoginPage({
             <Plane className="h-7 w-7" />
           </div>
           <h1 className="font-display text-3xl font-semibold tracking-tight">
-            Asien 2026
+            Asien 2027
           </h1>
           <p className="mt-1 text-sm text-foreground-muted">
             Bjarke &amp; Idas rejsebudget

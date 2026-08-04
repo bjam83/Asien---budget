@@ -22,7 +22,7 @@ export default async function AppLayout({
               <Plane className="h-4.5 w-4.5" />
             </span>
             <span className="hidden font-display text-lg font-semibold tracking-tight sm:inline">
-              Asien 2026
+              Asien 2027
             </span>
           </Link>
 
