@@ -1,7 +1,7 @@
 # Asien 2026 — Rejsebudget
 
 En webapp til at planlægge og følge rejsebudgettet for turen til Australien,
-Thailand og Malaysia/Borneo. Bygget med Next.js (App Router), Prisma/SQLite
+Thailand og Malaysia/Borneo. Bygget med Next.js (App Router), Prisma/Postgres
 og Tailwind CSS.
 
 ## Funktioner
@@ -24,10 +24,14 @@ og Tailwind CSS.
 
 ## Kom i gang lokalt
 
+Kræver en Postgres-database. Nemmeste er en gratis database på
+[neon.tech](https://neon.tech) (samme, du bruger i produktion — se nedenfor),
+alternativt en lokal Postgres.
+
 ```bash
 npm install
-cp .env.example .env      # tilpas evt. APP_PASSWORD
-npm run db:migrate        # opretter SQLite-databasen
+cp .env.example .env      # sæt DATABASE_URL og evt. APP_PASSWORD
+npm run db:push           # opretter tabellerne i databasen
 npm run db:seed           # opretter destinationer og kategorier
 npm run dev
 ```
@@ -41,27 +45,49 @@ under **Indstillinger** og ret dem til jeres faktiske rejseplan.
 ## Teknisk stack
 
 - **Next.js 16** (App Router, Server Actions)
-- **Prisma 7** med SQLite (via `@prisma/adapter-better-sqlite3`)
+- **Prisma 7** med Postgres (via `@prisma/adapter-pg`)
 - **Tailwind CSS 4** + Recharts + Framer Motion + lucide-react
 
-## Deployment
+## Sådan gør I appen live (Vercel + Neon, begge gratis)
 
-Databasen er SQLite i en fil (`prisma/dev.db`). Det er perfekt til lokal
-brug eller en server med vedvarende disk (fx en lille VPS, Railway, Fly.io
-eller Docker), men **virker ikke på serverless-platforme som Vercel**, da
-filsystemet der ikke er persistent mellem requests. Skal appen køre på
-Vercel, kræver det at `datasource`/adapter i `prisma/schema.prisma` og
-`src/lib/db.ts` skiftes til en hostet database (fx Postgres via Neon/Supabase,
-eller Turso for SQLite i skyen).
+### 1. Opret en database på Neon
 
-Husk under alle omstændigheder at sætte `DATABASE_URL` og `APP_PASSWORD` som
-miljøvariabler i produktion, og køre `npm run db:migrate` mod
-produktionsdatabasen før første deploy.
+1. Gå til [neon.tech](https://neon.tech) og opret en gratis konto.
+2. Opret et nyt projekt (fx "asien-budget").
+3. Find forbindelsesstrengen under **Connection string** — kopier den
+   (starter med `postgresql://...`).
+
+### 2. Deploy til Vercel
+
+1. Gå til [vercel.com](https://vercel.com) og opret en konto (kan logge ind
+   med GitHub).
+2. Vælg **Add New → Project** og importér dette GitHub-repo.
+3. Under **Environment Variables**, tilføj:
+   - `DATABASE_URL` = forbindelsesstrengen fra Neon
+   - `APP_PASSWORD` = jeres eget kodeord
+4. Klik **Deploy**. Vercel installerer, kører `prisma generate` automatisk
+   (via `postinstall`) og bygger appen.
+
+### 3. Opret tabellerne i produktionsdatabasen
+
+Første gang skal databasens tabeller oprettes. Nemmest lokalt fra jeres egen
+maskine:
+
+```bash
+DATABASE_URL="<forbindelsesstreng fra Neon>" npm run db:push
+DATABASE_URL="<forbindelsesstreng fra Neon>" npm run db:seed
+```
+
+(Eller sæt `DATABASE_URL` i en lokal `.env` til Neon-strengen midlertidigt og
+kør de to kommandoer uden præfiks.)
+
+Herefter er appen live på jeres `*.vercel.app`-adresse. Fremtidige pushes til
+branchen Vercel er sat op til, deployer automatisk.
 
 ## Struktur
 
 - `src/app/(app)` — de autentificerede sider (oversigt, udgifter, budget,
-  indstillinger)
+  afregning, indstillinger)
 - `src/app/login` — kodeord-login
 - `src/lib/actions.ts` — server actions til at oprette/redigere/slette
   udgifter, destinationer og kategorier
