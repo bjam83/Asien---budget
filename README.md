@@ -15,6 +15,11 @@ og Tailwind CSS.
   faktisk forbrug).
 - Delt adgang: Bjarke og Ida kan begge logge ind og lægge udgifter ind — der er
   en simpel "hvem er du"-vælger, så udgifter kan tilskrives den rigtige.
+- **Afregning**: hold styr på om hver enkelt udgift er betalt tilbage mellem
+  jer. Under "Afregning" ser I hvem der skylder hvem hvor meget (beregnet ud
+  fra en 50/50-deling af de ikke-afregnede udgifter), kan afregne udgifter
+  enkeltvis eller alle på én gang, og se en historik over det, der allerede er
+  gjort op.
 - Simpelt kodeord-login (ingen brugerkonti nødvendige, kun jer to).
 
 ## Kom i gang lokalt

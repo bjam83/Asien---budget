@@ -39,6 +39,7 @@ export default async function EditExpensePage({
           categoryId: expense.categoryId,
           paidBy: expense.paidBy as "Bjarke" | "Ida",
           notes: expense.notes ?? "",
+          settled: expense.settled,
         }}
         onSubmit={updateExpense.bind(null, expense.id)}
         onDelete={deleteExpense.bind(null, expense.id)}

@@ -1,5 +1,6 @@
 import { db } from "@/lib/db";
 import { ExpenseKind } from "@/generated/prisma/enums";
+import { TRAVELERS } from "@/lib/travelers";
 
 export function getRegions() {
   return db.region.findMany({ orderBy: { order: "asc" } });
@@ -136,4 +137,37 @@ export async function getSpendTimeline() {
   }
 
   return { points, tripStart, tripEnd };
+}
+
+export async function getSettlement() {
+  const actualExpenses = await db.expense.findMany({
+    where: { kind: "ACTUAL" },
+    include: { region: true, category: true },
+    orderBy: { date: "desc" },
+  });
+
+  const unsettled = actualExpenses.filter((e) => !e.settled);
+  const settled = actualExpenses.filter((e) => e.settled);
+
+  const [travelerA, travelerB] = TRAVELERS;
+  const paidByTraveler: Record<string, number> = { [travelerA]: 0, [travelerB]: 0 };
+  for (const expense of unsettled) {
+    paidByTraveler[expense.paidBy] =
+      (paidByTraveler[expense.paidBy] ?? 0) + expense.amountDkk;
+  }
+
+  const diff = paidByTraveler[travelerA] - paidByTraveler[travelerB];
+  const owedAmountDkk = Math.round((Math.abs(diff) / 2) * 100) / 100;
+  const owedBy = diff === 0 ? null : diff > 0 ? travelerB : travelerA;
+  const owedTo = diff === 0 ? null : diff > 0 ? travelerA : travelerB;
+
+  return {
+    unsettled,
+    settled,
+    paidByTraveler,
+    owedAmountDkk,
+    owedBy,
+    owedTo,
+    totalUnsettledDkk: unsettled.reduce((sum, e) => sum + e.amountDkk, 0),
+  };
 }

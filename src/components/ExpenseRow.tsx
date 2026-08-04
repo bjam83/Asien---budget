@@ -1,3 +1,4 @@
+import { CheckCircle2 } from "lucide-react";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { categoryColorVar } from "@/lib/palette";
 import { formatDkk, formatShortDate } from "@/lib/format";
@@ -12,6 +13,8 @@ export type ExpenseRowData = {
   amountDkk: number;
   paidBy: string;
   notes?: string | null;
+  kind?: "PLANNED" | "ACTUAL";
+  settled?: boolean;
   region: { name: string; emoji: string };
   category: { name: string; icon: string; order: number };
 };
@@ -27,14 +30,24 @@ export function ExpenseRow({
 
   return (
     <div className="flex items-center gap-3 rounded-xl px-2 py-3 transition hover:bg-black/5 dark:hover:bg-white/5">
-      <div
-        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
-        style={{
-          color: categoryColorVar(expense.category.order),
-          backgroundColor: `color-mix(in oklab, ${categoryColorVar(expense.category.order)} 16%, transparent)`,
-        }}
-      >
-        <CategoryIcon name={expense.category.icon} className="h-5 w-5" />
+      <div className="relative shrink-0">
+        <div
+          className="flex h-10 w-10 items-center justify-center rounded-full"
+          style={{
+            color: categoryColorVar(expense.category.order),
+            backgroundColor: `color-mix(in oklab, ${categoryColorVar(expense.category.order)} 16%, transparent)`,
+          }}
+        >
+          <CategoryIcon name={expense.category.icon} className="h-5 w-5" />
+        </div>
+        {expense.kind === "ACTUAL" && expense.settled && (
+          <span
+            title="Afregnet"
+            className="absolute -bottom-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-viz-good text-white ring-2 ring-background-elevated"
+          >
+            <CheckCircle2 className="h-2.5 w-2.5" />
+          </span>
+        )}
       </div>
 
       <div className="min-w-0 flex-1">

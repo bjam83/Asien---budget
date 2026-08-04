@@ -15,6 +15,7 @@ async function resolveExpensePayload(formData: FormData) {
   const paidBy = String(formData.get("paidBy") ?? "");
   const notes = String(formData.get("notes") ?? "").trim() || null;
   const kind = String(formData.get("kind") ?? "ACTUAL") as ExpenseKind;
+  const settled = formData.get("settled") === "on";
   const manualRate = formData.get("manualRate");
 
   if (!description) throw new Error("Beskrivelse mangler");
@@ -51,6 +52,7 @@ async function resolveExpensePayload(formData: FormData) {
     regionId,
     categoryId,
     paidBy,
+    settled,
     notes,
   };
 }
@@ -76,6 +78,23 @@ export async function deleteExpense(id: string) {
   revalidatePath("/");
   revalidatePath("/expenses");
   revalidatePath("/budget");
+}
+
+export async function setExpenseSettled(id: string, settled: boolean) {
+  await db.expense.update({ where: { id }, data: { settled } });
+  revalidatePath("/afregning");
+  revalidatePath("/expenses");
+  revalidatePath("/");
+}
+
+export async function settleAllUnsettled() {
+  await db.expense.updateMany({
+    where: { kind: "ACTUAL", settled: false },
+    data: { settled: true },
+  });
+  revalidatePath("/afregning");
+  revalidatePath("/expenses");
+  revalidatePath("/");
 }
 
 export async function previewDkkAmount(amountLocal: number, currencyCode: string) {

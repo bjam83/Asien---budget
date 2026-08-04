@@ -22,6 +22,7 @@ export type ExpenseFormValues = {
   categoryId: string;
   paidBy: Traveler;
   notes: string;
+  settled?: boolean;
 };
 
 export function ExpenseForm({
@@ -220,6 +221,18 @@ export function ExpenseForm({
           className="input resize-none"
         />
       </Field>
+
+      {kind === "ACTUAL" && (
+        <label className="flex items-center gap-2.5 rounded-xl bg-black/[0.03] px-4 py-3 text-sm dark:bg-white/5">
+          <input
+            type="checkbox"
+            name="settled"
+            defaultChecked={initial?.settled ?? false}
+            className="h-4 w-4 rounded accent-sunset-500"
+          />
+          Afregnet mellem jer to
+        </label>
+      )}
 
       {error && <p className="text-sm text-danger-500">{error}</p>}
 

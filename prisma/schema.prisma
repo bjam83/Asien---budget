@@ -54,8 +54,9 @@ model Expense {
   exchangeRateToDkk Float
   amountDkk         Float
 
-  paidBy String
-  notes  String?
+  paidBy  String
+  settled Boolean @default(false)
+  notes   String?
 
   regionId   String
   region     Region   @relation(fields: [regionId], references: [id], onDelete: Cascade)
