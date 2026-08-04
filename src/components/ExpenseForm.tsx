@@ -49,9 +49,7 @@ export function ExpenseForm({
   const [error, setError] = useState<string | null>(null);
 
   const [regionId, setRegionId] = useState(initial?.regionId ?? regions[0]?.id ?? "");
-  const [currencyCode, setCurrencyCode] = useState(
-    initial?.currencyCode ?? regions[0]?.currencyCode ?? "DKK"
-  );
+  const [currencyCode, setCurrencyCode] = useState(initial?.currencyCode ?? "DKK");
   const [amountLocal, setAmountLocal] = useState(initial?.amountLocal ?? "");
   const [preview, setPreview] = useState<{ rate: number; amountDkk: number } | null>(null);
   const [showManualRate, setShowManualRate] = useState(false);
@@ -60,8 +58,9 @@ export function ExpenseForm({
   useEffect(() => {
     const amount = Number(amountLocal);
     const handle = setTimeout(() => {
-      if (!amount || !currencyCode) {
+      if (!amount || !currencyCode || currencyCode === "DKK") {
         setPreview(null);
+        setShowManualRate(false);
         return;
       }
       previewDkkAmount(amount, currencyCode).then((result) => {
@@ -71,12 +70,6 @@ export function ExpenseForm({
     }, 350);
     return () => clearTimeout(handle);
   }, [amountLocal, currencyCode]);
-
-  function handleRegionChange(id: string) {
-    setRegionId(id);
-    const region = regions.find((r) => r.id === id);
-    if (region) setCurrencyCode(region.currencyCode);
-  }
 
   async function handleSubmit(formData: FormData) {
     setError(null);
@@ -131,7 +124,7 @@ export function ExpenseForm({
           <select
             name="regionId"
             value={regionId}
-            onChange={(e) => handleRegionChange(e.target.value)}
+            onChange={(e) => setRegionId(e.target.value)}
             className="input"
           >
             {regions.map((r) => (
