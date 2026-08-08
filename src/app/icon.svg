@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="logo-bg" x1="0.05" y1="0" x2="0.95" y2="1">
+      <stop offset="0" stop-color="#ff8f63" />
+      <stop offset="0.62" stop-color="#f4623a" />
+      <stop offset="1" stop-color="#12968b" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="96" height="96" rx="24" fill="url(#logo-bg)" />
+  <path
+    d="M 27 68 A 30 30 0 0 1 62 30"
+    fill="none"
+    stroke="#ffffff"
+    stroke-opacity="0.6"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-dasharray="1 11"
+  />
+  <circle cx="27" cy="68" r="3.4" fill="#ffe1bb" />
+  <circle cx="46" cy="38" r="3.4" fill="#fff5e9" />
+  <g transform="translate(52,48) rotate(-36) translate(-50,-50)">
+    <path d="M 87 50 L 24 24 L 50 50 Z" fill="#ffffff" />
+    <path d="M 87 50 L 50 50 L 24 76 Z" fill="#ffffff" fill-opacity="0.7" />
+  </g>
+</svg>

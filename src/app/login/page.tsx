@@ -1,5 +1,5 @@
 import { loginAction } from "@/lib/auth-actions";
-import { Plane } from "lucide-react";
+import { Logo } from "@/components/Logo";
 
 export default async function LoginPage({
   searchParams,
@@ -12,9 +12,7 @@ export default async function LoginPage({
     <main className="flex min-h-screen items-center justify-center px-4">
       <div className="w-full max-w-sm animate-fade-in-up">
         <div className="mb-8 flex flex-col items-center text-center">
-          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-sunset-500 to-gold-500 text-white shadow-lift">
-            <Plane className="h-7 w-7" />
-          </div>
+          <Logo className="mb-4 h-16 w-16 drop-shadow-[0_8px_16px_rgba(228,90,42,0.25)]" />
           <h1 className="font-display text-3xl font-semibold tracking-tight">
             Asien 2027
           </h1>

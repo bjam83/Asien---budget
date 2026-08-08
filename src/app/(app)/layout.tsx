@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Plane, LogOut } from "lucide-react";
+import { LogOut } from "lucide-react";
+import { Logo } from "@/components/Logo";
 import { NavLinks } from "@/components/NavLinks";
 import { BottomNav } from "@/components/BottomNav";
 import { UserSwitcher } from "@/components/UserSwitcher";
@@ -18,9 +19,7 @@ export default async function AppLayout({
       <header className="sticky top-0 z-30 border-b border-border-soft bg-background/80 backdrop-blur-lg">
         <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3 sm:px-6">
           <Link href="/" className="flex items-center gap-2 shrink-0">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-sunset-500 to-gold-500 text-white shadow-soft">
-              <Plane className="h-4.5 w-4.5" />
-            </span>
+            <Logo className="h-9 w-9" />
             <span className="hidden font-display text-lg font-semibold tracking-tight sm:inline">
               Asien 2027
             </span>
