@@ -21,6 +21,13 @@ const fraunces = Fraunces({
 export const metadata: Metadata = {
   title: "Asien 2027 — Rejsebudget",
   description: "Bjarke & Idas rejsebudget til Australien, Thailand og Malaysia/Borneo",
+  icons: {
+    apple: "/apple-touch-icon.png",
+  },
+  appleWebApp: {
+    title: "Asien 2027",
+    statusBarStyle: "black-translucent",
+  },
 };
 
 export const viewport: Viewport = {
