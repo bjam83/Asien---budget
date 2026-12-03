@@ -3,7 +3,29 @@ import { CURRENCIES } from "@/lib/currencies";
 
 export { CURRENCIES };
 
-const CACHE_MAX_AGE_MS = 12 * 60 * 60 * 1000; // 12 timer
+const CACHE_MAX_AGE_MS = 24 * 60 * 60 * 1000; // 24 timer (cron opdaterer dagligt)
+
+/**
+ * Henter den aktuelle kurs fra frankfurter.app og gemmer den i cachen.
+ * Kaster en fejl hvis kursen ikke kunne hentes.
+ */
+export async function refreshExchangeRate(currencyCode: string): Promise<number> {
+  const res = await fetch(
+    `https://api.frankfurter.app/latest?from=${currencyCode}&to=DKK`,
+    { cache: "no-store" }
+  );
+  if (!res.ok) throw new Error(`frankfurter.app svarede ${res.status}`);
+  const data = (await res.json()) as { rates?: Record<string, number> };
+  const rate = data.rates?.DKK;
+  if (!rate) throw new Error("Ingen DKK-kurs i svaret");
+
+  await db.exchangeRateCache.upsert({
+    where: { base_target: { base: currencyCode, target: "DKK" } },
+    create: { base: currencyCode, target: "DKK", rate },
+    update: { rate, fetchedAt: new Date() },
+  });
+  return rate;
+}
 
 /**
  * Henter kursen for 1 enhed af `currencyCode` i DKK.
@@ -26,22 +48,7 @@ export async function getExchangeRateToDkk(
   if (isFresh) return cached.rate;
 
   try {
-    const res = await fetch(
-      `https://api.frankfurter.app/latest?from=${currencyCode}&to=DKK`,
-      { next: { revalidate: 0 } }
-    );
-    if (!res.ok) throw new Error(`frankfurter.app svarede ${res.status}`);
-    const data = (await res.json()) as { rates?: Record<string, number> };
-    const rate = data.rates?.DKK;
-    if (!rate) throw new Error("Intet DKK-kurs i svaret");
-
-    await db.exchangeRateCache.upsert({
-      where: { base_target: { base: currencyCode, target: "DKK" } },
-      create: { base: currencyCode, target: "DKK", rate },
-      update: { rate, fetchedAt: new Date() },
-    });
-
-    return rate;
+    return await refreshExchangeRate(currencyCode);
   } catch {
     if (cached) return cached.rate;
     // Ingen cache og ingen netadgang - kræver manuel kurs.
