@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Receipt, PiggyBank, Handshake, Settings } from "lucide-react";
+import { LayoutDashboard, Receipt, PiggyBank, Handshake, Calculator, Settings } from "lucide-react";
 import clsx from "clsx";
 
 export const LINKS = [
@@ -10,6 +10,7 @@ export const LINKS = [
   { href: "/expenses", label: "Udgifter", icon: Receipt },
   { href: "/budget", label: "Budget", icon: PiggyBank },
   { href: "/afregning", label: "Afregning", icon: Handshake },
+  { href: "/lommeregner", label: "Omregn", icon: Calculator },
   { href: "/settings", label: "Indstillinger", icon: Settings },
 ];
 
