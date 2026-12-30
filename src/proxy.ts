@@ -12,6 +12,7 @@ export function proxy(request: NextRequest) {
   if (
     pathname.startsWith("/login") ||
     pathname.startsWith("/api/cron/") || // beskyttes af CRON_SECRET i selve ruten
+    pathname.startsWith("/api/widget/") || // beskyttes af widget-token i selve ruten
     pathname.startsWith("/_next") ||
     pathname.startsWith("/favicon") ||
     PUBLIC_FILE.test(pathname)

@@ -20,6 +20,9 @@ og Tailwind CSS.
   fra en 50/50-deling af de ikke-afregnede udgifter), kan afregne udgifter
   enkeltvis eller alle på én gang, og se en historik over det, der allerede er
   gjort op.
+- **Widgets/genveje på telefonen**: omregn valuta eller opret en udgift
+  direkte fra en Genveje (Shortcuts)-widget på hjemmeskærmen, uden at åbne
+  appen — se afsnittet nedenfor.
 - Simpelt kodeord-login (ingen brugerkonti nødvendige, kun jer to).
 
 ## Kom i gang lokalt
@@ -65,6 +68,8 @@ under **Indstillinger** og ret dem til jeres faktiske rejseplan.
 3. Under **Environment Variables**, tilføj:
    - `DATABASE_URL` = forbindelsesstrengen fra Neon
    - `APP_PASSWORD` = jeres eget kodeord
+   - `WIDGET_TOKEN_BJARKE` og `WIDGET_TOKEN_IDA` = to tilfældige hemmelige
+     strenge (kun nødvendige hvis I vil bruge widgets/genveje, se nedenfor)
 4. Klik **Deploy**. Vercel installerer, kører `prisma generate` automatisk
    (via `postinstall`) og bygger appen.
 
@@ -84,6 +89,47 @@ kør de to kommandoer uden præfiks.)
 Herefter er appen live på jeres `*.vercel.app`-adresse. Fremtidige pushes til
 branchen Vercel er sat op til, deployer automatisk.
 
+## Widgets/genveje på telefonen (iPhone)
+
+En hjemmeskærm-widget kan ikke have et rigtigt tekstfelt i selve fliesen —
+det kræver en native iOS-app. Den tætteste erstatning er **Genveje
+(Shortcuts)**-appen: et tryk åbner et lille system-spørgsmål, og resultatet
+vises med det samme, uden at appen nogensinde åbnes.
+
+Der er to API-endpoints til formålet, hver beskyttet af en hemmelig
+widget-token (`WIDGET_TOKEN_BJARKE`/`WIDGET_TOKEN_IDA` — sæt dem i `.env`
+lokalt og som miljøvariabler på Vercel):
+
+- `GET /api/widget/convert?amount=180&currency=THB&token=...` → `{ amountDkk, rate, formatted }`
+- `POST /api/widget/expense` med JSON-body `{ token, description, amount, currency }`
+  → opretter en udgift med destination "Hele turen" og kategori "Andet"
+  (ret dem i appen bagefter hvis det ikke passer), og "betalt af" sat ud fra
+  hvilken token der blev brugt.
+
+**Sådan laver du en genvej til valutaomregning:**
+
+1. Åbn **Genveje**-appen → **+** (ny genvej)
+2. Tilføj handlingen **Spørg om input** (tekst), med spørgsmålet "Beløb?"
+3. Tilføj **Spørg om input** igen, med spørgsmålet "Valuta? (fx THB)"
+4. Tilføj **Hent indhold af URL**, med adressen:
+   `https://<jeres-domæne>.vercel.app/api/widget/convert?amount=[Spørgsmål om input]&currency=[Spørgsmål om input]&token=<jeres token>`
+   (sæt variablerne ind ved at trykke på feltet og vælge outputtet fra de
+   forrige trin)
+5. Tilføj **Hent værdi for nøgle** fra JSON'en, nøgle `formatted`
+6. Tilføj **Vis resultat**
+7. Navngiv genvejen "Valuta" og luk
+
+**Sådan laver du en genvej til at oprette en udgift:**
+
+Samme opskrift, men med tre "Spørg om input"-trin (beløb, beskrivelse,
+valuta), og i stedet for **Hent indhold af URL** vælges metoden **POST** med
+JSON-body `{ "token": "<jeres token>", "description": [input], "amount": [input], "currency": [input] }`.
+Vis bagefter `formatted`-feltet fra svaret som bekræftelse.
+
+Tilføj til sidst genvejene som widgets på hjemmeskærmen: langt tryk på
+hjemmeskærmen → **+** → søg "Genveje" → vælg genvejen under **Rediger
+widget**.
+
 ## Struktur
 
 - `src/app/(app)` — de autentificerede sider (oversigt, udgifter, budget,
@@ -93,5 +139,7 @@ branchen Vercel er sat op til, deployer automatisk.
   udgifter, destinationer og kategorier
 - `src/lib/currency.ts` — valutakurser (hentes fra frankfurter.app, caches i
   databasen, med manuelt fallback hvis der ikke er netadgang)
+- `src/app/api/widget/` — token-beskyttede endpoints til telefon-genveje
+  (valutaomregning, hurtig-opret udgift)
 - `prisma/schema.prisma` — datamodel
 - `prisma/seed.ts` — seed-data (destinationer og kategorier)
