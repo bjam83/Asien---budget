@@ -8,6 +8,7 @@ import { CURRENCIES } from "@/lib/currencies";
 import { TRAVELERS, type Traveler } from "@/lib/travelers";
 import type { ExpenseKind } from "@/generated/prisma/enums";
 import { Field } from "@/components/Field";
+import { todayLocalIsoDate } from "@/lib/format";
 
 type Region = { id: string; name: string; emoji: string; currencyCode: string };
 type Category = { id: string; name: string };
@@ -112,7 +113,7 @@ export function ExpenseForm({
             type="date"
             name="date"
             required
-            defaultValue={initial?.date ?? new Date().toISOString().slice(0, 10)}
+            defaultValue={initial?.date ?? todayLocalIsoDate()}
             className="input"
           />
         </Field>
