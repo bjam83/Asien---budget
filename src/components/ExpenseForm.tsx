@@ -58,6 +58,9 @@ export function ExpenseForm({
   const [showManualRate, setShowManualRate] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
 
+  const defaultCategoryId =
+    categories.find((c) => c.name === "Mad & drikke")?.id ?? categories[0]?.id;
+
   useEffect(() => {
     const amount = Number(amountLocal);
     const handle = setTimeout(() => {
@@ -144,7 +147,7 @@ export function ExpenseForm({
           </select>
         </Field>
         <Field label="Kategori">
-          <select name="categoryId" defaultValue={initial?.categoryId ?? categories[0]?.id} className="input">
+          <select name="categoryId" defaultValue={initial?.categoryId ?? defaultCategoryId} className="input">
             {categories.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.name}
